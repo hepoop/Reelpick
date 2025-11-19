@@ -248,20 +248,40 @@ async function performSearch(query) {
         );
 
         if (filteredResults.length === 0) {
-            alert('No se encontraron resultados para tu búsqueda.');
+            // Mostrar mensaje de no resultados en la interfaz
+            trendingMovies.innerHTML = '<p class="text-white text-center col-span-6">No se encontraron resultados para tu búsqueda.</p>';
+            trendingTv.innerHTML = '';
             return;
         }
 
-        // En una aplicación real, esto navegaría a una página de resultados
-        // Por ahora, mostramos los resultados en una alerta
-        const resultTitles = filteredResults.map(item =>
-            `${item.title || item.name} (${item.media_type === 'movie' ? 'Película' : 'Serie'})`
-        ).join('\n');
+        // Separar películas y series
+        const movies = filteredResults.filter(item => item.media_type === 'movie');
+        const tvShows = filteredResults.filter(item => item.media_type === 'tv');
 
-        alert(`Resultados de búsqueda para "${query}":\n\n${resultTitles}`);
+        // Actualizar secciones con resultados
+        if (movies.length > 0) {
+            trendingMovies.innerHTML = '';
+            movies.slice(0, 6).forEach(movie => {
+                const card = createMediaCard(movie);
+                trendingMovies.appendChild(card);
+            });
+        } else {
+            trendingMovies.innerHTML = '<p class="text-white text-center col-span-6">No se encontraron películas.</p>';
+        }
+
+        if (tvShows.length > 0) {
+            trendingTv.innerHTML = '';
+            tvShows.slice(0, 6).forEach(show => {
+                const card = createMediaCard(show);
+                trendingTv.appendChild(card);
+            });
+        } else {
+            trendingTv.innerHTML = '<p class="text-white text-center col-span-6">No se encontraron series.</p>';
+        }
     } catch (error) {
         console.error('Error al realizar la búsqueda:', error);
-        alert('Error al realizar la búsqueda. Intenta de nuevo más tarde.');
+        trendingMovies.innerHTML = '<p class="text-red-500 text-center col-span-6">Error al realizar la búsqueda. Intenta de nuevo más tarde.</p>';
+        trendingTv.innerHTML = '';
     }
 }
 

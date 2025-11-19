@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineApp - Tu plataforma de streaming con IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Barra de navegación -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-gray-900/90 backdrop-blur-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-film text-red-600 text-2xl mr-2"></i>
+                <h1 class="text-xl font-bold">CineApp</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-red-500 transition">Inicio</a>
+                <a href="#" class="hover:text-red-500 transition">Películas</a>
+                <a href="#" class="hover:text-red-500 transition">Series</a>
+                <a href="#" class="hover:text-red-500 transition">Mis Favoritos</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <button class="hidden md:block p-2 rounded-full hover:bg-gray-800 transition">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="p-2 rounded-full hover:bg-gray-800 transition">
+                    <i class="fas fa-user-circle text-xl"></i>
+                </button>
+                <button class="md:hidden">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="pt-16">
+        <!-- Hero Section con video de fondo -->
+        <section class="hero-section relative">
+            <div class="hero-background">
+                <!-- Video de fondo de ejemplo -->
+                <video autoplay muted loop playsinline>
+                    <source src="https://assets.mixkit.co/videos/preview/mixkit-film-reel-with-colors-39896-large.mp4" type="video/mp4">
+                </video>
+            </div>
+            <div class="hero-gradient"></div>
+
+            <!-- Barra de búsqueda dentro del Hero -->
+            <div class="hero-search">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="search-input"
+                        placeholder="Busca películas, géneros, actores, directores..." 
+                        class="search-input"
+                    >
+                    <button id="search-btn" class="search-button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-content container mx-auto px-4">
+                <div class="max-w-2xl">
+                    <h2 class="text-white mb-6 fade-in">Descubre tu próxima película favorita</h2>
+                    <p class="text-gray-300 mb-8 text-lg fade-in">Nuestra IA recomienda contenido basado en tus gustos y estado de ánimo</p>
+                    <div class="flex flex-wrap gap-4 fade-in">
+                        <button class="btn-primary">
+                            <i class="fas fa-play mr-2"></i> Explorar ahora
+                        </button>
+                        <button class="btn-secondary">
+                            <i class="fas fa-info-circle mr-2"></i> Cómo funciona
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de recomendaciones por IA -->
+        <section class="container mx-auto px-4 py-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title flex items-center gap-2">
+                        <i class="fas fa-magic text-purple-500"></i>
+                        Recomendado por IA para ti
+                    </h2>
+                    <a href="#" class="see-all-link">Ver todo →</a>
+                </div>
+                <div id="ai-recommendations" class="content-grid">
+                    <!-- Las recomendaciones se cargarán dinámicamente -->
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección basada en el estado de ánimo -->
+        <section class="container mx-auto px-4 py-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title flex items-center gap-2">
+                        <i class="fas fa-smile text-yellow-500"></i>
+                        Basado en tu estado de ánimo
+                    </h2>
+                    <a href="#" class="see-all-link">Ver todo →</a>
+                </div>
+                <div id="mood-based" class="content-grid">
+                    <!-- Las películas se cargarán dinámicamente -->
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de películas en tendencia -->
+        <section class="container mx-auto px-4 py-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title flex items-center gap-2">
+                        <i class="fas fa-fire text-orange-500"></i>
+                        Popular en tu país
+                    </h2>
+                    <a href="#" class="see-all-link">Ver todo →</a>
+                </div>
+                <div id="trending" class="content-grid">
+                    <!-- Las películas se cargarán dinámicamente -->
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de nuevos estrenos -->
+        <section class="container mx-auto px-4 py-12">
+            <div class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title flex items-center gap-2">
+                        <i class="fas fa-calendar text-blue-500"></i>
+                        Nuevos estrenos
+                    </h2>
+                    <a href="#" class="see-all-link">Ver todo →</a>
+                </div>
+                <div id="new-releases" class="content-grid">
+                    <!-- Las películas se cargarán dinámicamente -->
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="container mx-auto px-4">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-film text-red-600 text-2xl mr-2"></i>
+                    <h3 class="footer-name">CineApp</h3>
+                </div>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Acerca de</a>
+                    <a href="#" class="footer-link">Privacidad</a>
+                    <a href="#" class="footer-link">Contacto</a>
+                    <a href="#" class="footer-link">Política IA</a>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2023 CineApp. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="api_pro.js"></script>
+</body>
+</html>
