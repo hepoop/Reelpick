@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App de Películas y Series</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos personalizados */
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.4) 100%);
+        }
+        .media-card {
+            transition: transform 0.3s ease;
+        }
+        .media-card:hover {
+            transform: scale(1.05);
+        }
+        .rating-badge {
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Barra de navegación -->
+    <header class="bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-film text-red-600 text-2xl mr-2"></i>
+                <h1 class="text-xl font-bold">CineApp</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-red-500 transition">Inicio</a>
+                <a href="#" class="hover:text-red-500 transition">Películas</a>
+                <a href="#" class="hover:text-red-500 transition">Series</a>
+                <a href="#" class="hover:text-red-500 transition">Mis Favoritos</a>
+            </nav>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Banner principal -->
+        <section class="relative h-[70vh] overflow-hidden">
+            <div class="absolute inset-0 bg-gray-800">
+                <!-- Imagen de fondo de ejemplo -->
+                <img src="https://picsum.photos/seed/movie-banner/1920/1080.jpg" alt="Banner" class="h-full w-full object-cover">
+            </div>
+            <div class="hero-gradient absolute inset-0"></div>
+            <div class="relative z-10 container mx-auto px-4 h-full flex items-center">
+                <div class="max-w-2xl">
+                    <h2 class="mb-4 text-4xl font-bold md:text-5xl lg:text-6xl">
+                        Película Destacada
+                    </h2>
+                    <p class="mb-6 text-sm text-gray-300 md:text-base lg:text-lg">
+                        Esta es una descripción de ejemplo de una película destacada. En una versión real, aquí aparecería una descripción generada por IA.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button class="rounded bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-700">
+                            <i class="fas fa-play mr-2"></i> Ver ahora
+                        </button>
+                        <button class="rounded bg-gray-700/70 px-6 py-3 font-semibold text-white backdrop-blur transition hover:bg-gray-600/70">
+                            <i class="fas fa-info-circle mr-2"></i> Más información
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de búsqueda -->
+        <section class="container mx-auto px-4 py-6">
+            <div class="relative w-full max-w-2xl mx-auto">
+                <input 
+                    type="text" 
+                    placeholder="Buscar películas, series..." 
+                    class="w-full rounded-full bg-gray-800 px-6 py-3 pr-12 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                >
+                <button class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-red-600 text-white transition hover:bg-red-700">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Secciones de contenido -->
+        <div class="container mx-auto px-4 pb-10">
+            <!-- Películas en tendencia -->
+            <section class="mb-10">
+                <div class="mb-4 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white">Películas en Tendencia</h2>
+                    <a href="#" class="text-sm font-medium text-red-500 transition hover:text-red-400">
+                        Ver todo →
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                    <!-- Tarjetas de ejemplo -->
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/movie1/300/450.jpg" alt="Película 1" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            8.5
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Película Ejemplo 1</h3>
+                            <p class="text-xs text-gray-400">Película</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/movie2/300/450.jpg" alt="Película 2" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            7.8
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Película Ejemplo 2</h3>
+                            <p class="text-xs text-gray-400">Película</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/movie3/300/450.jpg" alt="Película 3" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            9.2
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Película Ejemplo 3</h3>
+                            <p class="text-xs text-gray-400">Película</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/movie4/300/450.jpg" alt="Película 4" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            8.0
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Película Ejemplo 4</h3>
+                            <p class="text-xs text-gray-400">Película</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/movie5/300/450.jpg" alt="Película 5" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            7.5
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Película Ejemplo 5</h3>
+                            <p class="text-xs text-gray-400">Película</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/movie6/300/450.jpg" alt="Película 6" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            8.7
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Película Ejemplo 6</h3>
+                            <p class="text-xs text-gray-400">Película</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Series en tendencia -->
+            <section class="mb-10">
+                <div class="mb-4 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white">Series en Tendencia</h2>
+                    <a href="#" class="text-sm font-medium text-red-500 transition hover:text-red-400">
+                        Ver todo →
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                    <!-- Tarjetas de ejemplo -->
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/tv1/300/450.jpg" alt="Serie 1" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            9.0
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Serie Ejemplo 1</h3>
+                            <p class="text-xs text-gray-400">Serie</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/tv2/300/450.jpg" alt="Serie 2" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            8.3
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Serie Ejemplo 2</h3>
+                            <p class="text-xs text-gray-400">Serie</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/tv3/300/450.jpg" alt="Serie 3" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            7.9
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Serie Ejemplo 3</h3>
+                            <p class="text-xs text-gray-400">Serie</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/tv4/300/450.jpg" alt="Serie 4" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            8.6
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Serie Ejemplo 4</h3>
+                            <p class="text-xs text-gray-400">Serie</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/tv5/300/450.jpg" alt="Serie 5" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            9.1
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Serie Ejemplo 5</h3>
+                            <p class="text-xs text-gray-400">Serie</p>
+                        </div>
+                    </div>
+
+                    <div class="media-card relative h-64 w-full overflow-hidden rounded-lg bg-gray-800 cursor-pointer">
+                        <img src="https://picsum.photos/seed/tv6/300/450.jpg" alt="Serie 6" class="h-full w-full object-cover">
+                        <div class="rating-badge absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white">
+                            8.4
+                        </div>
+                        <div class="mt-2">
+                            <h3 class="truncate text-sm font-medium text-white">Serie Ejemplo 6</h3>
+                            <p class="text-xs text-gray-400">Serie</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-800 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-film text-red-600 text-2xl mr-2"></i>
+                        <h3 class="text-xl font-bold">CineApp</h3>
+                    </div>
+                    <p class="text-gray-400 mt-2">Tu plataforma de streaming favorita</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2023 CineApp. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Funciones para interactividad básica
+        document.addEventListener('DOMContentLoaded', () => {
+            // Añadir eventos a las tarjetas
+            const cards = document.querySelectorAll('.media-card');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.querySelector('h3').textContent;
+                    const type = card.querySelector('p').textContent;
+                    alert(`Ver detalles de: ${title} (${type})`);
+                });
+            });
+
+            // Configurar la barra de búsqueda
+            const searchBtn = document.querySelector('.fa-search').parentElement;
+            const searchInput = document.querySelector('input[type="text"]');
+
+            searchBtn.addEventListener('click', () => {
+                const query = searchInput.value.trim();
+                if (query) {
+                    alert(`Buscando: ${query}`);
+                }
+            });
+
+            searchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    const query = searchInput.value.trim();
+                    if (query) {
+                        alert(`Buscando: ${query}`);
+                    }
+                }
+            });
+
+            // Botones del banner principal
+            const playBtn = document.querySelector('.fa-play').parentElement;
+            const infoBtn = document.querySelector('.fa-info-circle').parentElement;
+
+            playBtn.addEventListener('click', () => {
+                alert('Reproduciendo película destacada...');
+            });
+
+            infoBtn.addEventListener('click', () => {
+                alert('Mostrando información de la película destacada...');
+            });
+        });
+    </script>
+</body>
+</html>

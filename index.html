@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://api.themoviedb.org https://api.groq.com;">
+    <title>App de Películas y Series</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos personalizados */
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.4) 100%);
+        }
+        .media-card {
+            transition: transform 0.3s ease;
+        }
+        .media-card:hover {
+            transform: scale(1.05);
+        }
+        .rating-badge {
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+        }
+        .skeleton {
+            background: linear-gradient(90deg, #333 25%, #444 50%, #333 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Barra de navegación -->
+    <header class="bg-gray-800 shadow-md">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-film text-red-600 text-2xl mr-2"></i>
+                <h1 class="text-xl font-bold">CineApp</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="hover:text-red-500 transition">Inicio</a>
+                <a href="#" class="hover:text-red-500 transition">Películas</a>
+                <a href="#" class="hover:text-red-500 transition">Series</a>
+                <a href="#" class="hover:text-red-500 transition">Mis Favoritos</a>
+            </nav>
+            <button class="md:hidden">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <!-- Banner principal -->
+        <section id="hero-banner" class="relative h-[70vh] overflow-hidden">
+            <div id="hero-background" class="absolute inset-0 bg-gray-800">
+                <!-- La imagen de fondo se cargará dinámicamente -->
+                <div class="skeleton h-full w-full"></div>
+            </div>
+            <div class="hero-gradient absolute inset-0"></div>
+            <div class="relative z-10 container mx-auto px-4 h-full flex items-center">
+                <div class="max-w-2xl">
+                    <h2 id="hero-title" class="mb-4 text-4xl font-bold md:text-5xl lg:text-6xl">
+                        Cargando...
+                    </h2>
+                    <p id="hero-description" class="mb-6 text-sm text-gray-300 md:text-base lg:text-lg">
+                        Cargando descripción...
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button id="hero-play-btn" class="rounded bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-700">
+                            <i class="fas fa-play mr-2"></i> Ver ahora
+                        </button>
+                        <button id="hero-info-btn" class="rounded bg-gray-700/70 px-6 py-3 font-semibold text-white backdrop-blur transition hover:bg-gray-600/70">
+                            <i class="fas fa-info-circle mr-2"></i> Más información
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de búsqueda -->
+        <section class="container mx-auto px-4 py-6">
+            <div class="relative w-full max-w-2xl mx-auto">
+                <input 
+                    type="text" 
+                    id="search-input"
+                    placeholder="Buscar películas, series..." 
+                    class="w-full rounded-full bg-gray-800 px-6 py-3 pr-12 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-red-500"
+                >
+                <button id="search-btn" class="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-red-600 text-white transition hover:bg-red-700">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Secciones de contenido -->
+        <div class="container mx-auto px-4 pb-10">
+            <!-- Películas en tendencia -->
+            <section class="mb-10">
+                <div class="mb-4 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white">Películas en Tendencia</h2>
+                    <a href="#" class="text-sm font-medium text-red-500 transition hover:text-red-400">
+                        Ver todo →
+                    </a>
+                </div>
+                <div id="trending-movies" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                    <!-- Las películas se cargarán dinámicamente -->
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                </div>
+            </section>
+
+            <!-- Series en tendencia -->
+            <section class="mb-10">
+                <div class="mb-4 flex items-center justify-between">
+                    <h2 class="text-2xl font-bold text-white">Series en Tendencia</h2>
+                    <a href="#" class="text-sm font-medium text-red-500 transition hover:text-red-400">
+                        Ver todo →
+                    </a>
+                </div>
+                <div id="trending-tv" class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+                    <!-- Las series se cargarán dinámicamente -->
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                    <div class="skeleton h-64 w-full rounded-lg"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-gray-800 py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center">
+                        <i class="fas fa-film text-red-600 text-2xl mr-2"></i>
+                        <h3 class="text-xl font-bold">CineApp</h3>
+                    </div>
+                    <p class="text-gray-400 mt-2">Tu plataforma de streaming favorita</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook-f text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-youtube text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; 2023 CineApp. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="app_new.js"></script>
+</body>
+</html>
